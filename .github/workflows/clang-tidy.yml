@@ -1,0 +1,59 @@
+# Copyright (c) 2026-2027 Zach Metcalf. All Rights Reserved.
+
+name: Clang-Tidy
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+      timezone: "America/Los_Angeles"
+
+env:
+  BUILD_CONFIGURATION: "debug"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clang-tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout shared
+        uses: actions/checkout@v5
+        with:
+          repository: zachmetcalf/shared
+          path: shared
+          token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
+
+      - name: Checkout shared-project
+        uses: actions/checkout@v5
+        with:
+          path: shared-project
+
+      - name: Configure
+        if: ${{ hashFiles('shared-project/source/**/*.cpp') != '' }}
+        uses: ./shared/.github/actions/build_linux
+        with:
+          build_configuration: ${{ env.BUILD_CONFIGURATION }}
+          compile: false
+          save_vcpkg_cache: false
+          setup_directory: shared
+          working_directory: shared-project
+
+      - name: Clang-Tidy
+        if: ${{ hashFiles('shared-project/source/**/*.cpp') != '' }}
+        uses: ./shared/.github/actions/clang-tidy
+        with:
+          script_directory: shared
+          setup_directory: shared
+          working_directory: shared-project
+
+      - name: Upload artifacts
+        if: ${{ always() && hashFiles('shared-project/source/**/*.cpp') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: clang-tidy
+          path: |
+            shared-project/clang-tidy/output.txt
+            shared-project/clang-tidy/summary.md
