@@ -1,0 +1,289 @@
+# Copyright (c) 2026-2027 Zach Metcalf. All Rights Reserved.
+
+name: Build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/**"
+      - "data/**"
+      - "scripts/**"
+      - "source/**"
+      - "CMakeLists.txt"
+      - "CMakePresets.json"
+  push:
+    branches: [ main ]
+    paths:
+      - ".github/**"
+      - "data/**"
+      - "scripts/**"
+      - "source/**"
+      - "CMakeLists.txt"
+      - "CMakePresets.json"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependencies-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout shared
+        uses: actions/checkout@v5
+        with:
+          repository: zachmetcalf/shared
+          path: shared
+          token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
+
+      - name: Checkout shared-project
+        uses: actions/checkout@v5
+        with:
+          path: shared-project
+
+      - name: Prepare dependencies
+        uses: ./shared/.github/actions/build_windows
+        with:
+          build_configuration: "debug"
+          compile: false
+          save_vcpkg_cache: true
+          setup_directory: shared
+          working_directory: shared-project
+
+  dependencies-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout shared
+        uses: actions/checkout@v5
+        with:
+          repository: zachmetcalf/shared
+          path: shared
+          token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
+
+      - name: Checkout shared-project
+        uses: actions/checkout@v5
+        with:
+          path: shared-project
+
+      - name: Prepare dependencies
+        uses: ./shared/.github/actions/build_linux
+        with:
+          build_configuration: "debug"
+          compile: false
+          save_vcpkg_cache: true
+          setup_directory: shared
+          working_directory: shared-project
+
+  windows-debug:
+    needs: dependencies-windows
+    runs-on: windows-latest
+    env:
+      BUILD_CONFIGURATION: "debug"
+    steps:
+      - name: Checkout shared
+        uses: actions/checkout@v5
+        with:
+          repository: zachmetcalf/shared
+          path: shared
+          token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
+
+      - name: Checkout shared-project
+        uses: actions/checkout@v5
+        with:
+          path: shared-project
+
+      - name: Build
+        uses: ./shared/.github/actions/build_windows
+        with:
+          build_configuration: ${{ env.BUILD_CONFIGURATION }}
+          save_vcpkg_cache: false
+          setup_directory: shared
+          working_directory: shared-project
+
+      - name: Test - Debug
+        working-directory: shared-project/build/windows-debug
+        run: |
+          cmake -E make_directory ../../test-windows
+          ctest -C Debug -V --output-on-failure --output-log ../../test-windows/debug-output.txt
+
+      - name: Upload artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-debug
+          path: shared-project/test-windows/*.txt
+
+  windows-release:
+    if: github.event_name != 'pull_request'
+    needs: dependencies-windows
+    runs-on: windows-latest
+    env:
+      BUILD_CONFIGURATION: "release"
+    steps:
+      - name: Checkout shared
+        uses: actions/checkout@v5
+        with:
+          repository: zachmetcalf/shared
+          path: shared
+          token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
+
+      - name: Checkout shared-project
+        uses: actions/checkout@v5
+        with:
+          path: shared-project
+
+      - name: Build
+        uses: ./shared/.github/actions/build_windows
+        with:
+          build_configuration: ${{ env.BUILD_CONFIGURATION }}
+          save_vcpkg_cache: false
+          setup_directory: shared
+          working_directory: shared-project
+
+      - name: Test - Release
+        working-directory: shared-project/build/windows-release
+        run: |
+          cmake -E make_directory ../../test-windows
+          ctest -C Release -V --output-on-failure --output-log ../../test-windows/release-output.txt
+
+      - name: Upload artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-release
+          path: shared-project/test-windows/*.txt
+
+  linux-debug:
+    needs: dependencies-linux
+    runs-on: ubuntu-latest
+    env:
+      BUILD_CONFIGURATION: "debug"
+    steps:
+      - name: Checkout shared
+        uses: actions/checkout@v5
+        with:
+          repository: zachmetcalf/shared
+          path: shared
+          token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
+
+      - name: Checkout shared-project
+        uses: actions/checkout@v5
+        with:
+          path: shared-project
+
+      - name: Build
+        uses: ./shared/.github/actions/build_linux
+        with:
+          build_configuration: ${{ env.BUILD_CONFIGURATION }}
+          save_vcpkg_cache: false
+          setup_directory: shared
+          working_directory: shared-project
+
+      - name: Set executable permissions
+        shell: bash
+        working-directory: shared-project
+        run: find bin -type f -exec chmod +x {} +
+
+      - name: Test - Debug
+        working-directory: shared-project/build/linux-debug
+        run: |
+          cmake -E make_directory ../../test-linux
+          ctest -C Debug -V --output-on-failure --output-log ../../test-linux/debug-output.txt
+
+      - name: Upload artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-debug
+          path: shared-project/test-linux/*.txt
+
+  linux-release:
+    if: github.event_name != 'pull_request'
+    needs: dependencies-linux
+    runs-on: ubuntu-latest
+    env:
+      BUILD_CONFIGURATION: "release"
+    steps:
+      - name: Checkout shared
+        uses: actions/checkout@v5
+        with:
+          repository: zachmetcalf/shared
+          path: shared
+          token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
+
+      - name: Checkout shared-project
+        uses: actions/checkout@v5
+        with:
+          path: shared-project
+
+      - name: Build
+        uses: ./shared/.github/actions/build_linux
+        with:
+          build_configuration: ${{ env.BUILD_CONFIGURATION }}
+          save_vcpkg_cache: false
+          setup_directory: shared
+          working_directory: shared-project
+
+      - name: Set executable permissions
+        shell: bash
+        working-directory: shared-project
+        run: find bin -type f -exec chmod +x {} +
+
+      - name: Test - Release
+        working-directory: shared-project/build/linux-release
+        run: |
+          cmake -E make_directory ../../test-linux
+          ctest -C Release -V --output-on-failure --output-log ../../test-linux/release-output.txt
+
+      - name: Upload artifacts
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-release
+          path: shared-project/test-linux/*.txt
+
+  coverage:
+    needs: dependencies-linux
+    runs-on: ubuntu-latest
+    env:
+      BUILD_CONFIGURATION: "debug"
+    steps:
+      - name: Checkout shared
+        uses: actions/checkout@v5
+        with:
+          repository: zachmetcalf/shared
+          path: shared
+          token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
+
+      - name: Checkout shared-project
+        uses: actions/checkout@v5
+        with:
+          path: shared-project
+
+      - name: Build
+        if: ${{ hashFiles('shared-project/source/**/*.cpp') != '' }}
+        uses: ./shared/.github/actions/build_linux
+        with:
+          build_configuration: ${{ env.BUILD_CONFIGURATION }}
+          coverage: true
+          save_vcpkg_cache: false
+          setup_directory: shared
+          working_directory: shared-project
+
+      - name: Coverage
+        if: ${{ hashFiles('shared-project/source/**/*.cpp') != '' }}
+        uses: ./shared/.github/actions/coverage
+        with:
+          script_directory: shared
+          setup_directory: shared
+          working_directory: shared-project
+
+      - name: Upload artifacts
+        if: ${{ always() && hashFiles('shared-project/source/**/*.cpp') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: |
+            shared-project/coverage/cobertura.xml
+            shared-project/coverage/summary.md
