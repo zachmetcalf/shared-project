@@ -10,5 +10,9 @@
     "engine": {
         "release": "engine-v1.0.0",
         "sha256": "2496fe65b6db8e9da1d3d9b8d825b61051cba5c9380c14563be6e77a42204468"
+    },
+    "pathfinding": {
+        "release": "pathfinding-v1.0.0",
+        "sha256": "c276f198f3898e04ac01bae88e13602b1a0c08fe0df7a8f72f96d738a5004a0c"
     }
 }
