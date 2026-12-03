@@ -6,5 +6,9 @@
     "snake": {
         "release": "snake-v1.0.0",
         "sha256": "461fd2578413d5286ee19b1474d2c817dce8c19438def156b478c3ead7be5fed"
+    },
+    "engine": {
+        "release": "engine-v1.0.0",
+        "sha256": "2496fe65b6db8e9da1d3d9b8d825b61051cba5c9380c14563be6e77a42204468"
     }
 }
