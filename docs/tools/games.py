@@ -16,6 +16,7 @@ from pathlib import Path, PurePosixPath
 SOURCE_REPOSITORY = "zachmetcalf/shared"
 MANIFEST_PATH = Path(__file__).resolve().parents[1] / "_data" / "games.json"
 TARGETS = {
+	"demo_engine": "engine",
 	"demo_imgui": "imgui",
 	"game_pathfinding": "pathfinding",
 	"game_snake": "snake",
