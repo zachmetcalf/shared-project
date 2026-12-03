@@ -11,6 +11,7 @@ on:
         default: demo_imgui
         type: choice
         options:
+          - demo_engine
           - demo_imgui
           - game_pathfinding
           - game_snake
