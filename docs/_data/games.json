@@ -1,7 +1,7 @@
 {
     "imgui": {
         "release": "imgui-v1.0.0",
-        "sha256": "fa7489ec398d9f3eebda2a10209dd09991280a1a3e7611e2e9e8baf05ac57000"
+        "sha256": "c1258e11badcf01d3585fb535a1eb4063ce70ed2f32c328b450d73ea50cf3fbc"
     },
     "snake": {
         "release": "snake-v1.0.0",
