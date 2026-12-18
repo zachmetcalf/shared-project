@@ -1,6 +1,7 @@
+#!/usr/bin/env bash
+
 # Copyright (c) 2026-2027 Zach Metcalf. All Rights Reserved.
 
-#!/usr/bin/env bash
 set -e
 
 echo -n -e "\033]0;clean\007"
