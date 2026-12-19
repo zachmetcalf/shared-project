@@ -37,7 +37,7 @@ jobs:
     if: ${{ github.repository == 'zachmetcalf/shared-project' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           ref: main
 

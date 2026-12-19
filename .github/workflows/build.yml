@@ -35,14 +35,14 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout shared
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           repository: zachmetcalf/shared
           path: shared
           token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
 
       - name: Checkout shared-project
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           path: shared-project
 
@@ -59,14 +59,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout shared
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           repository: zachmetcalf/shared
           path: shared
           token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
 
       - name: Checkout shared-project
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           path: shared-project
 
@@ -86,14 +86,14 @@ jobs:
       BUILD_CONFIGURATION: "debug"
     steps:
       - name: Checkout shared
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           repository: zachmetcalf/shared
           path: shared
           token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
 
       - name: Checkout shared-project
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           path: shared-project
 
@@ -126,14 +126,14 @@ jobs:
       BUILD_CONFIGURATION: "release"
     steps:
       - name: Checkout shared
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           repository: zachmetcalf/shared
           path: shared
           token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
 
       - name: Checkout shared-project
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           path: shared-project
 
@@ -165,14 +165,14 @@ jobs:
       BUILD_CONFIGURATION: "debug"
     steps:
       - name: Checkout shared
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           repository: zachmetcalf/shared
           path: shared
           token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
 
       - name: Checkout shared-project
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           path: shared-project
 
@@ -217,14 +217,14 @@ jobs:
       BUILD_CONFIGURATION: "release"
     steps:
       - name: Checkout shared
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           repository: zachmetcalf/shared
           path: shared
           token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
 
       - name: Checkout shared-project
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           path: shared-project
 
@@ -261,14 +261,14 @@ jobs:
       BUILD_CONFIGURATION: "debug"
     steps:
       - name: Checkout shared
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           repository: zachmetcalf/shared
           path: shared
           token: ${{ secrets.SHARED_REPOSITORY_TOKEN }}
 
       - name: Checkout shared-project
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           path: shared-project
 
