@@ -29,4 +29,5 @@ nav_order: 3
 | rapidjson | [https://github.com/Tencent/rapidjson](https://github.com/Tencent/rapidjson) |
 | sdl3 | [https://libsdl.org/](https://libsdl.org/) |
 | slack | [https://api.slack.com/methods](https://api.slack.com/methods) |
+| steam | [https://partner.steamgames.com/](https://partner.steamgames.com/) |
 | vcpkg | [https://github.com/microsoft/vcpkg](https://github.com/microsoft/vcpkg) |
