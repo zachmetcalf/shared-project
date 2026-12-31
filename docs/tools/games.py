@@ -24,8 +24,8 @@ TARGETS = {
 TARGETS_BY_SLUG = {slug: target for target, slug in TARGETS.items()}
 VERSION_PATTERN = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 
-def log(message):
-	print(f"[games] {message}", flush=True)
+def log(message, stream=None):
+	print(f"[games] {message}", file=stream, flush=True)
 
 def sha256(data):
 	return hashlib.sha256(data).hexdigest()
@@ -285,5 +285,5 @@ if __name__ == "__main__":
 	try:
 		sys.exit(main())
 	except (OSError, ValueError, subprocess.CalledProcessError, zipfile.BadZipFile) as error:
-		print(f"games failed (error: {error})", file=sys.stderr)
+		log(f"failed (error: {error})", stream=sys.stderr)
 		sys.exit(1)
