@@ -10,7 +10,7 @@ nav_order: 2
 
 ### windows
 
-install cmake, git, github cli, gcloud, go, ninja, sccache, terraform
+install cmake, git, github cli, gcloud, go, ninja, python, sccache, terraform
 
 ```powershell
 winget install -e --id Kitware.CMake --source winget
@@ -26,7 +26,7 @@ winget install -e --id Hashicorp.Terraform --source winget
 
 ### linux
 
-install clang, cmake, git, github cli, ninja, sccache
+install clang, cmake, git, github cli, ninja, python, sccache
 
 ```sh
 sudo apt-get update
