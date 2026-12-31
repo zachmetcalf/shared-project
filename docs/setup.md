@@ -26,11 +26,11 @@ winget install -e --id Hashicorp.Terraform --source winget
 
 ### linux
 
-install clang, cmake, git, github cli, ninja, python, sccache
+install clang, cmake, git, github cli, go, ninja, python, sccache
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y clang cmake git gh ninja-build python3 sccache
+sudo apt-get install -y clang cmake git gh golang-go ninja-build python3 sccache
 ```
 
 ### vscode
