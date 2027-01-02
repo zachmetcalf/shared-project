@@ -44,9 +44,13 @@
             "name": "linux",
             "inherits": "shared-project",
             "hidden": true,
+            "environment": {
+                "CC": "clang",
+                "CXX": "clang++"
+            },
             "cacheVariables": {
-                "CMAKE_C_COMPILER": "clang",
-                "CMAKE_CXX_COMPILER": "clang++"
+                "CMAKE_C_COMPILER": "$env{CC}",
+                "CMAKE_CXX_COMPILER": "$env{CXX}"
             },
             "condition": {
                 "type": "equals",
